@@ -1,0 +1,27 @@
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
+import { AuthService } from './auth.service.js';
+import { UsuariosService } from '../usuarios/usuarios.service.js';
+import { Public } from './decorators.js';
+
+@Controller('auth')
+export class AuthController {
+    constructor(private readonly authService: AuthService, private readonly usuariosService: UsuariosService) {}
+
+    @Public()
+    @Post('Registro')
+    registro(@Body() dto: RegistroDto) {
+        return this.authService.registro(dto);
+    }
+
+    @Public()
+    @Post('Login')
+    @HttpCode(HttpStatus.OK)
+    login(@Body() dto: LoginDto) {
+        return this.authService.login(dto);
+    }
+
+    @Get('perfil')
+    perfil(@Req() req: { usuario: { sub: number } }) {
+        return this.usuariosService.findById(req.usuario.sub);
+    }
+}

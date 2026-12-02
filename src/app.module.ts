@@ -6,6 +6,7 @@ import { AlbumesModule } from './albumes/albumes.module.js';
 import { Foto } from './fotos/entities/foto.entity.js';
 import { Etiqueta } from './fotos/entities/etiqueta.entity.js';
 import { Album } from './albumes/entities/album.entity.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { Album } from './albumes/entities/album.entity.js';
     }),
     FotosModule,
     AlbumesModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
