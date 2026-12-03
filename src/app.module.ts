@@ -7,6 +7,7 @@ import { Foto } from './fotos/entities/foto.entity.js';
 import { Etiqueta } from './fotos/entities/etiqueta.entity.js';
 import { Album } from './albumes/entities/album.entity.js';
 import { AuthModule } from './auth/auth.module.js';
+import { Usuario } from './usuarios/entities/usuario.entity.js';
 
 @Module({
   imports: [
@@ -20,7 +21,7 @@ import { AuthModule } from './auth/auth.module.js';
         database: config.get('DB_NAME'),
         port: config.get<number>('DB_PORT'),
         password: config.get('DB_PASSWORD'),
-        entities: [Foto, Etiqueta, Album],
+        entities: [Foto, Etiqueta, Album, Usuario],
         synchronize: true,
       }),
     }),

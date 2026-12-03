@@ -3,7 +3,8 @@ import { FotosService } from './fotos.service.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
 import { UpdateFotoDto } from './dto/update-foto.dto.js';
 import { QueryFotosDto } from './dto/query-fotos.dto.js';
-import { Public, Roles } from '../auth/decorators.js';
+import { Public, Roles, UsuarioActual } from '../auth/decorators.js';
+import type { UsuarioToken } from '../auth/decorators.js';
 import { Rol } from '../usuarios/entities/usuario.entity.js';
 
 @Controller('fotos')
@@ -16,9 +17,9 @@ export class FotosController {
     return this.fotosService.findAll(filtro);
   }
 
-  @Post() // 201 Created por defecto
-  create(@Body() dto: CreateFotoDto) {
-    return this.fotosService.create(dto);
+  @Post() // requiere sesión · 201 Created por defecto
+  create(@Body() dto: CreateFotoDto, @UsuarioActual() usuario: UsuarioToken) {
+    return this.fotosService.create(dto, usuario.sub);
   }
 
   @Public()
@@ -27,12 +28,13 @@ export class FotosController {
     return this.fotosService.findOne(id);
   }
 
-  @Patch(':id')
+  @Patch(':id') // requiere sesión · solo el autor o un admin
   update(
-    @Param('id', ParseIntPipe) id: number, 
-    @Body() dto: UpdateFotoDto
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateFotoDto,
+    @UsuarioActual() usuario: UsuarioToken,
   ) {
-    return this.fotosService.update(id, dto);
+    return this.fotosService.update(id, dto, usuario);
   }
 
   @Roles(Rol.ADMIN)

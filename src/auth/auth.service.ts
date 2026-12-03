@@ -1,4 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { LoginDto } from './dto/login.dto.js';
+import { RegistroDto } from './dto/registro.dto.js';
 import bcrypt from 'bcryptjs';
 import { JwtService } from '@nestjs/jwt';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
@@ -18,7 +20,7 @@ export class AuthService {
     async login({ email, password }: LoginDto) {
         const usuario = await this.usuariosService.findByEmailConPassword(email);
         const valido = usuario && (await bcrypt.compare(password, usuario.password));
-        if (!valido) throw new UnauthorizedException('Credenciales inválidas');
+        if (!valido) throw new UnauthorizedException('Credenciales incorrectas');
 
         const payload = { sub: usuario.id, email: usuario.email, rol: usuario.rol };
         return { access_token: await this.jwtService.signAsync(payload) };

@@ -1,8 +1,8 @@
-import { IsArray, IsInt, IsNumber, IsOptional, IsString, IsUrl, Max, MaxLength, Min } from 'class-validator';
+import { IsArray, IsInt, IsNotEmpty, IsNumber, IsOptional, IsString, IsUrl, Max, MaxLength, Min } from 'class-validator';
 
 export class CreateFotoDto {
-  @IsOptional()
   @IsString()
+  @IsNotEmpty()
   @MaxLength(100)
   titulo: string;
 
